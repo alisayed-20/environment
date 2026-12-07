@@ -26,19 +26,19 @@ jobs:
       - name: Install dependencies
         run: npm ci
       - name: Run server
-        run: npm start & npx wait-on http://127.0.0.1:$port
+        run: npm start & npx wait-on http://127.0.0.1:$PORT
       - name: Run tests
         run: npm test
       - name: Output information
         run: |
-          echo "MONGO_CLUSTER_ADDRESS: $MONGO_CLUSTER_ADDRESS"
-          echo "MONGO_USERNAME: $MONGO_USERNAME"
+          echo "MONGODB_CLUSTER_ADDRESS: $MONGODB_CLUSTER_ADDRESS"
+          echo "MONGODB_USERNAME: $MONGODB_USERNAME"
   deploy:
     needs: test
     runs-on: ubuntu-latest
     steps:
       - name: Output information
         run: |        
-          echo "MONGO_CLUSTER_ADDRESS: $MONGO_CLUSTER_ADDRESS"
-          echo "MONGO_port: $port"
-      
+          echo "MONGODB_CLUSTER_ADDRESS: $MONGODB_CLUSTER_ADDRESS"
+          echo "MONGODB_PORT: $MONGODB_PORT"
+        
