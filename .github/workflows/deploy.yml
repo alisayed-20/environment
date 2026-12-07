@@ -1,0 +1,44 @@
+name: Deployment
+on:
+  push:
+    branches:
+      - main
+      - dev
+env:
+  MONGO_DB_NAME: gha-demo
+jobs:
+  test:
+    env:
+      MONGO_CLUSTER_ADDRESS: cluster0.eztx53k.mongodb.net
+      MONGO_USERNAME: alisaed98987
+      MONGO_PASSWORD: 01225378552alij
+      port: 8080
+    environment: testing
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get Code
+        uses: actions/checkout@v3
+      - name: Cache dependencies
+        uses: actions/cache@v3
+        with:
+          path: ~/.npm
+          key: npm-deps-${{ hashFiles('**/package-lock.json') }}
+      - name: Install dependencies
+        run: npm ci
+      - name: Run server
+        run: npm start & npx wait-on http://127.0.0.1:$port
+      - name: Run tests
+        run: npm test
+      - name: Output information
+        run: |
+          echo "MONGO_CLUSTER_ADDRESS: $MONGO_CLUSTER_ADDRESS"
+          echo "MONGO_USERNAME: $MONGO_USERNAME"
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Output information
+        run: |        
+          echo "MONGO_CLUSTER_ADDRESS: $MONGO_CLUSTER_ADDRESS"
+          echo "MONGO_port: $port"
+      
