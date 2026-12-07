@@ -9,9 +9,9 @@ env:
 jobs:
   test:
     env:
-      MONGO_CLUSTER_ADDRESS: cluster0.eztx53k.mongodb.net
-      MONGO_USERNAME: appuser
-      MONGO_PASSWORD: 01225378552alij
+      MONGODB_CLUSTER_ADDRESS: cluster0.eztx53k.mongodb.net
+      MONGODB_USERNAME: appuser
+      MONGODB_PASSWORD: 01225378552alij
       port: 8080
     environment: testing
     runs-on: ubuntu-latest
