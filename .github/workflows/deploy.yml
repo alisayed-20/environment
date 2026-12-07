@@ -9,8 +9,8 @@ env:
 jobs:
   test:
     env:
-      MONGO_CLUSTER_ADDRESS: cluster0.eztx53k.mongodb.net
-      MONGO_USERNAME: banzaa
+      MONGO_CLUSTER_ADDRESS: cluster0.ab1cd.mongodb.net
+      MONGO_USERNAME: appuser
       MONGO_PASSWORD: 01225378552alij
       port: 8080
     environment: testing
