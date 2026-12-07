@@ -16,6 +16,8 @@ try {
   console.log('Connected successfully to server doned');
 } catch (error) {
   console.log('Connection failed.');
+    console.log(error.message);
+
   await client.close();
   console.log('Connection closed.');
 }
